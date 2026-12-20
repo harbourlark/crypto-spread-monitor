@@ -8,16 +8,16 @@ No API keys are required: every venue is queried through its public L2 orderbook
 
 | Exchange | Market | SDK |
 | --- | --- | --- |
-| Hyperliquid | Perp (`BTC-PERP`) | `@siebly/hyperliquid-api` |
-| Binance | Spot (`BTCUSDT`) | `binance` |
-| Bybit | Spot (`BTCUSDT`) | `bybit-api` |
-| OKX | Spot (`BTC-USDT`) | `okx-api` |
-| Bitget | Spot (`BTCUSDT`) | `bitget-api` |
-| KuCoin | Spot (`BTC-USDT`) | `kucoin-api` |
-| Gate.io | Spot (`BTC_USDT`) | `gateio-api` |
-| Coinbase | Spot (`BTC-USD`) | `coinbase-api` |
-| Kraken | Spot (`XBTUSD`) | `@siebly/kraken-api` |
-| HTX | Spot (`BTCUSDT`) | `@siebly/htx-api` |
+| Hyperliquid | Perp (`BTC-PERP`) | [`@siebly/hyperliquid-api`](https://github.com/sieblyio/hyperliquid-api) |
+| Binance | Spot (`BTCUSDT`) | [`binance`](https://github.com/sieblyio/binance) |
+| Bybit | Spot (`BTCUSDT`) | [`bybit-api`](https://github.com/sieblyio/bybit-api) |
+| OKX | Spot (`BTC-USDT`) | [`okx-api`](https://github.com/sieblyio/okx-api) |
+| Bitget | Spot (`BTCUSDT`) | [`bitget-api`](https://github.com/sieblyio/bitget-api) |
+| KuCoin | Spot (`BTC-USDT`) | [`kucoin-api`](https://github.com/sieblyio/kucoin-api) |
+| Gate.io | Spot (`BTC_USDT`) | [`gateio-api`](https://github.com/sieblyio/gateio-api) |
+| Coinbase | Spot (`BTC-USD`) | [`coinbase-api`](https://github.com/sieblyio/coinbase-api) |
+| Kraken | Spot (`XBTUSD`) | [`@siebly/kraken-api`](https://github.com/sieblyio/kraken-api) |
+| HTX | Spot (`BTCUSDT`) | [`@siebly/htx-api`](https://github.com/sieblyio/htx-api) |
 
 ## Quick start
 
