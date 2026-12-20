@@ -68,6 +68,10 @@ console.log('Highest bid:', summary.highestBid?.exchange, summary.highestBid?.be
 - All market data calls are read-only and require no API keys.
 - If you extend this tool to place orders with exchange API keys, always restrict keys to the minimum required permissions and apply strict IP whitelists.
 
+## Underlying SDKs
+
+Built with the MIT-licensed TypeScript exchange SDKs from [Siebly](https://siebly.com) ([docs](https://docs.siebly.com/)).
+
 ## Licence
 
 MIT
