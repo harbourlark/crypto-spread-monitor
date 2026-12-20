@@ -19,6 +19,27 @@ No API keys are required: every venue is queried through its public L2 orderbook
 | Kraken | Spot (`XBTUSD`) | [`@siebly/kraken-api`](https://github.com/sieblyio/kraken-api) |
 | HTX | Spot (`BTCUSDT`) | [`@siebly/htx-api`](https://github.com/sieblyio/htx-api) |
 
+## Install from npm
+
+Run it straight away with `npx`:
+
+```bash
+npx crypto-spread-monitor --help
+```
+
+Or install it globally to get the `crypto-spread` command:
+
+```bash
+npm install -g crypto-spread-monitor
+crypto-spread --help
+```
+
+Use it as a library in your own project:
+
+```bash
+npm install crypto-spread-monitor
+```
+
 ## Quick start
 
 ```bash
