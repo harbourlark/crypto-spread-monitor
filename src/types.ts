@@ -22,6 +22,8 @@ export interface BookSnapshot {
   exchange: ExchangeId;
   symbol: string;
   timestamp: number;
+  /** Milliseconds taken by this exchange's orderbook request. */
+  latencyMs: number;
   bestBid: number;
   bestAsk: number;
   midPrice: number;
@@ -49,9 +51,16 @@ export interface CrossExchangeSummary {
   crossSpreadBps?: number;
 }
 
-export interface FetchSpreadOptions {
+export interface FetchRequestOptions {
+  /** Per-exchange timeout in milliseconds (250 to 60000, default 8000). */
+  timeoutMs?: number;
+  /** Optional signal that aborts all outstanding exchange requests. */
+  signal?: AbortSignal;
+}
+
+export interface FetchSpreadOptions extends FetchRequestOptions {
   base: string;
   quote?: string;
   depth?: number;
-  exchanges?: ExchangeId[];
+  exchanges?: readonly ExchangeId[];
 }

@@ -1,6 +1,6 @@
 {
   "name": "crypto-spread-monitor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-config TypeScript CLI and library to compare live top-of-book spreads, mid-prices, and top-level orderbook depth across Hyperliquid and 9 major crypto exchanges.",
   "type": "module",
   "license": "MIT",
@@ -16,7 +16,9 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "start": "tsx src/cli.ts"
+    "start": "node dist/cli.js",
+    "smoke": "node dist/smoke.js",
+    "prepublishOnly": "npm run typecheck && npm run build"
   },
   "keywords": [
     "hyperliquid",
@@ -55,7 +57,12 @@
     "typescript": "^5.7.0"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
   ],
   "repository": {
     "type": "git",
@@ -64,5 +71,8 @@
   "homepage": "https://github.com/harbourlark/crypto-spread-monitor#readme",
   "bugs": {
     "url": "https://github.com/harbourlark/crypto-spread-monitor/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
