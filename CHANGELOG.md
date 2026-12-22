@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.2.0 - 2026-12-22
+
+- Add zero-network `crypto-spread-monitor/analytics` subpath (also re-exported from the root entrypoint) with `computeVenueSpreadStats`, `rankVenuesByLiquidity`, `computeCrossVenueQuotes`, and `summariseMultiSnapshotHistory`.
+- Add deterministic `node:test` unit suite (`npm test`) wired into `prepublishOnly` and Node 20/22 CI.
+- Extend `npm run smoke` to validate live mainnet analytics calculations across Hyperliquid, OKX, and Kraken.
+
 ## 0.1.1 - 2026-12-21
 
 - Reuse Siebly SDK response types directly in each exchange adapter instead of re-declaring orderbook shapes.

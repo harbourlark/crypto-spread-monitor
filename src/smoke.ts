@@ -1,5 +1,9 @@
 import {
+  computeCrossVenueQuotes,
+  computeVenueSpreadStats,
   fetchCrossExchangeSpreads,
+  rankVenuesByLiquidity,
+  summariseMultiSnapshotHistory,
   normaliseBase,
   normaliseQuote,
   parseExchangeList,
@@ -85,6 +89,24 @@ async function checkLiveSpreads(): Promise<void> {
   assert(Math.abs(expectedCross - summary.crossSpreadUsd) < 1e-9, 'cross-venue spread matches highest bid minus cheapest ask');
   console.log(
     `PASS cross-venue: cheapest ask ${summary.cheapestAsk.exchange} @ ${summary.cheapestAsk.bestAsk}, highest bid ${summary.highestBid.exchange} @ ${summary.highestBid.bestBid}, delta ${summary.crossSpreadUsd.toFixed(2)} (${summary.crossSpreadBps?.toFixed(3)} bps)`,
+  );
+
+  const stats = computeVenueSpreadStats(summary.snapshots);
+  assert(stats.venueCount === REQUIRED_EXCHANGES.length, 'analytics venueCount matches live snapshots');
+  assert(stats.medianMidPrice !== null && stats.medianMidPrice > 0, 'analytics medianMidPrice > 0');
+  assert(stats.tightestVenue !== null && stats.widestVenue !== null, 'analytics tightest/widest venues present');
+
+  const ranked = rankVenuesByLiquidity(summary.snapshots);
+  assert(ranked.length === REQUIRED_EXCHANGES.length && ranked[0]?.rank === 1, 'liquidity ranking produced all venues');
+
+  const quotes = computeCrossVenueQuotes(summary.snapshots, { feeBpsPerLeg: 2 });
+  assert(quotes.pairs.length === REQUIRED_EXCHANGES.length * (REQUIRED_EXCHANGES.length - 1), 'pairwise quote count matches n*(n-1)');
+  assert(quotes.estimatedFeeBps === 4, 'estimatedFeeBps equals 2 * feeBpsPerLeg');
+
+  const history = summariseMultiSnapshotHistory([summary]);
+  assert(history.totalSnapshots === 1 && history.exchanges.length === REQUIRED_EXCHANGES.length, 'history summary covers all live exchanges');
+  console.log(
+    `PASS analytics: medianMid=${stats.medianMidPrice.toFixed(2)} dispersion=${stats.dispersionBps?.toFixed(3)}bps tightest=${stats.tightestVenue} pairs=${quotes.pairs.length}`,
   );
 }
 

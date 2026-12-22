@@ -17,6 +17,19 @@ import {
 export { fetchExchangeBook, resetExchangeClients } from './exchanges.js';
 export { formatTable } from './format.js';
 export {
+  computeCrossVenueQuotes,
+  computeVenueSpreadStats,
+  rankVenuesByLiquidity,
+  summariseMultiSnapshotHistory,
+  type CrossVenueQuoteAnalysis,
+  type CrossVenueQuoteOptions,
+  type ExchangeHistoryStats,
+  type PairwiseVenueDelta,
+  type RankedVenue,
+  type SpreadHistorySummary,
+  type VenueSpreadStats,
+} from './analytics.js';
+export {
   ALL_EXCHANGES,
   type BookSnapshot,
   type CrossExchangeSummary,

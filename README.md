@@ -117,16 +117,44 @@ Invalid inputs throw a `ValidationError`. Exchanges that fail or time out are li
 
 Other exports include `fetchExchangeBook`, `resetExchangeClients`, `formatTable`, `ALL_EXCHANGES`, and the validation helpers (`normaliseBase`, `normaliseQuote`, `validateDepth`, `validateExchanges`, `validateTimeoutMs`, `parseExchangeList`).
 
+## Zero-network analytics subpath
+
+Import pure spread, liquidity, and cross-venue quote analytics from `crypto-spread-monitor/analytics` without pulling in exchange clients or opening network connections:
+
+```ts
+import {
+  computeCrossVenueQuotes,
+  computeVenueSpreadStats,
+  rankVenuesByLiquidity,
+  summariseMultiSnapshotHistory,
+} from 'crypto-spread-monitor/analytics';
+
+const stats = computeVenueSpreadStats(summary.snapshots);
+const ranked = rankVenuesByLiquidity(summary.snapshots);
+const quotes = computeCrossVenueQuotes(summary.snapshots, { feeBpsPerLeg: 2 });
+const history = summariseMultiSnapshotHistory([summary]);
+
+console.log({
+  medianMid: stats.medianMidPrice,
+  dispersionBps: stats.dispersionBps,
+  tightestVenue: stats.tightestVenue,
+  topRanked: ranked[0]?.exchange,
+  bestPair: quotes.pairs[0],
+  historyVenues: history.exchanges.length,
+});
+```
+
 ## Development and live smoke check
 
 ```bash
 npm install
 npm run typecheck
 npm run build
+npm test
 npm run smoke
 ```
 
-`npm run smoke` checks input validation, then queries live mainnet orderbooks on Hyperliquid, OKX, and Kraken without API keys and verifies the spread and cross-venue calculations.
+`npm test` runs the deterministic unit test suite for `crypto-spread-monitor/analytics`, and `npm run smoke` checks input validation, then queries live mainnet orderbooks on Hyperliquid, OKX, and Kraken without API keys and verifies the spread and cross-venue calculations.
 
 ## Security note
 
