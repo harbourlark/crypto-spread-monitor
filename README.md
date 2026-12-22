@@ -1,5 +1,7 @@
 # crypto-spread-monitor
 
+[![npm version](https://img.shields.io/npm/v/crypto-spread-monitor.svg)](https://www.npmjs.com/package/crypto-spread-monitor)
+
 A zero-config TypeScript CLI and library for comparing live top-of-book spreads (in basis points), mid-prices, and top-level orderbook depth across **Hyperliquid** and 9 major centralised exchanges in a single command.
 
 No API keys are required: every venue is queried through its public L2 orderbook endpoint using the typed TypeScript SDKs from [Siebly](https://siebly.io) ([siebly.com](https://siebly.com), [docs](https://docs.siebly.com/)). Each exchange request has its own timeout, repeated calls reuse lazily created SDK clients, and invalid inputs are rejected before any request is sent.
