@@ -42,7 +42,13 @@
     "gateio",
     "coinbase",
     "kraken",
-    "htx"
+    "htx",
+    "hyperliquid-typescript-sdk",
+    "hyperliquid-javascript-sdk",
+    "binance-typescript-sdk",
+    "bybit-api",
+    "okx-api",
+    "crypto-exchange-api-typescript"
   ],
   "dependencies": {
     "@siebly/hyperliquid-api": "^1.1.0",
@@ -67,7 +73,8 @@
     "LICENSE",
     "CHANGELOG.md",
     "SECURITY.md",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "llms.txt"
   ],
   "repository": {
     "type": "git",
