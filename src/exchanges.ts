@@ -160,7 +160,10 @@ async function fetchKucoin(base: string, quote: string): Promise<RawBook> {
   const client = (clients.kucoin ??= new KucoinSpotClient());
   const symbol = `${base}-${quote}`;
   const res = await client.getOrderBookLevel20({ symbol });
-  const book: KucoinBook = res.data;
+  const book: KucoinBook | null = res.data;
+  if (!book) {
+    throw new Error(`No orderbook returned for ${symbol} on KuCoin`);
+  }
   return { symbol, bids: fromTuples(book.bids), asks: fromTuples(book.asks) };
 }
 
@@ -287,7 +290,17 @@ export async function fetchExchangeBook(
   depth: number,
   options: FetchRequestOptions = {},
 ): Promise<BookSnapshot> {
-  const b = normaliseBase(base);
+  return fetchNormalisedBook(exchange, normaliseBase(base), quote, depth, options);
+}
+
+/** Fetches a pair whose base asset has already been parsed explicitly. */
+export async function fetchNormalisedBook(
+  exchange: ExchangeId,
+  b: string,
+  quote: string,
+  depth: number,
+  options: FetchRequestOptions = {},
+): Promise<BookSnapshot> {
   const q = normaliseQuote(quote);
   const d = validateDepth(depth);
   const started = performance.now();

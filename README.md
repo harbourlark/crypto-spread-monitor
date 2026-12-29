@@ -82,17 +82,62 @@ node dist/cli.js --base BTC --watch 5
 
 ```text
 --base <COIN>          Base asset (default: BTC)
+--pairs <LIST>         Monitor up to 20 pairs, e.g. BTC,ETH/USDC,SOL
+--concurrency <N>      Pairs fetched at once with --pairs (default: 2, max: 5)
+--sort <ORDER>         Watchlist order: input, dispersion (widest first), spread (tightest first)
 --quote <COIN>         Quote asset (default: USDT; Coinbase/Kraken use USD)
 --depth <N>            Orderbook levels to sum for top depth (default: 5, max: 100)
 --exchanges <LIST>     Comma-separated exchanges or "all" (default: all 10)
 --timeout <MS>         Per-exchange request timeout in ms (default: 8000, max: 60000)
 --json                 Output raw JSON instead of a terminal table
+--csv                  Output CSV instead of a terminal table
+--output <FILE>        Append snapshots to a .csv or .jsonl file
 --watch <SECONDS>      Refresh continuously every N seconds (1 to 3600)
 -v, --version          Print CLI version
 -h, --help             Show this help message
 ```
 
 Flags accept either `--flag value` or `--flag=value`. Exchange names are case-insensitive and duplicates are removed. Unknown flags, missing values, and invalid values print an error and exit with code 2. If every selected exchange fails, the CLI exits with code 1.
+
+## Monitor several pairs and record history
+
+Compare up to 20 pairs in one table. A bare asset uses `--quote` (default `USDT`); an explicit pair such as `ETH/USDC` keeps its own quote asset. Use `/`, `-`, or `_` to separate a pair. Duplicates are removed. Hyperliquid always uses the base asset's perpetual orderbook, regardless of the quote asset.
+
+```bash
+node dist/cli.js --pairs BTC,ETH/USDC,SOL,XRP --sort dispersion
+```
+
+Two pairs are fetched at a time by default, with each pair querying all selected exchanges in parallel. Use `--concurrency` to fetch between 1 and 5 pairs at once. `--sort dispersion` shows the largest difference in mid-prices between exchanges first, and `--sort spread` shows the tightest bid/ask spread first. Dispersion requires data from at least two exchanges.
+
+Export the same data as CSV, or append every snapshot to a file:
+
+```bash
+node dist/cli.js --pairs BTC,ETH,SOL --csv > spreads.csv
+node dist/cli.js --pairs BTC,ETH,SOL --watch 30 --output spreads-history.csv
+node dist/cli.js --base BTC --watch 10 --output btc-history.jsonl
+```
+
+CSV contains one row per pair and exchange, including rows for exchanges that failed. JSONL contains one complete pair summary per line, matching the objects returned for individual pairs. Existing recording files are appended to, never overwritten. The parent directory must already exist.
+
+Library usage:
+
+```ts
+import { fetchSpreadWatchlist, formatSpreadsCsv } from 'crypto-spread-monitor';
+
+const watchlist = await fetchSpreadWatchlist({
+  pairs: ['BTC', 'ETH/USDC', 'SOL'],
+  concurrency: 2,
+  sort: 'spread',
+});
+
+for (const entry of watchlist.pairs) {
+  console.log(entry.pair, entry.stats.medianMidPrice, entry.stats.tightestVenue);
+}
+
+const csv = formatSpreadsCsv(watchlist.pairs);
+```
+
+If the `AbortSignal` passed to `fetchSpreadWatchlist` is aborted, completed pairs are retained and unfinished pairs report aborted requests.
 
 ## Programmatic usage
 
@@ -156,7 +201,7 @@ npm test
 npm run smoke
 ```
 
-`npm test` runs the deterministic unit test suite for `crypto-spread-monitor/analytics`, and `npm run smoke` checks input validation, then queries live mainnet orderbooks on Hyperliquid, OKX, and Kraken without API keys and verifies the spread and cross-venue calculations.
+`npm test` runs the deterministic offline unit test suites, and `npm run smoke` checks input validation, then queries live mainnet orderbooks on Hyperliquid, OKX, and Kraken without API keys and verifies the spread and cross-venue calculations.
 
 ## Security note
 

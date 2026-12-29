@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Add `--pairs` and `fetchSpreadWatchlist` to monitor up to 20 pairs across all 10 active Siebly SDKs, with mixed quote assets, bounded concurrency, and sorting.
+- Add `--csv` and `formatSpreadsCsv`, plus `--output` to append snapshots to CSV or JSONL files, including in watch mode.
+- Preserve base assets such as FDUSD, TUSD, USDT, and PERP instead of stripping their endings as quote suffixes.
+- Show readable exchange error messages and report missing KuCoin orderbooks clearly.
+
 ## 0.2.0 - 2026-12-22
 
 - Add zero-network `crypto-spread-monitor/analytics` subpath (also re-exported from the root entrypoint) with `computeVenueSpreadStats`, `rankVenuesByLiquidity`, `computeCrossVenueQuotes`, and `summariseMultiSnapshotHistory`.

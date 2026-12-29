@@ -22,6 +22,7 @@ npm run smoke
 
 - `src/cli.ts` and `src/format.ts`: CLI entry point (`crypto-spread` binary) and terminal/JSON output formatting
 - `src/exchanges.ts`: Top-of-book bid/ask and depth fetchers across all 10 active Siebly TypeScript SDKs
+- `src/watchlist.ts`, `src/csv.ts` and `src/record.ts`: Multi-pair watchlists, CSV export, and appending snapshots to CSV or JSONL files
 - `src/analytics.ts`: Cross-exchange spread, mid-price, and basis-point comparison analytics
 - `src/validation.ts` and `src/types.ts`: Symbol/exchange validation and shared TypeScript types
 - `src/index.ts` and `src/smoke.ts`: Library exports and live mainnet smoke test

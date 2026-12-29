@@ -23,7 +23,7 @@
     "start": "node dist/cli.js",
     "smoke": "node dist/smoke.js",
     "prepublishOnly": "npm run typecheck && npm run build && npm test",
-    "test": "node --test test/analytics.test.mjs"
+    "test": "node --test test/*.test.mjs"
   },
   "keywords": [
     "hyperliquid",

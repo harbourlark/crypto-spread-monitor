@@ -28,12 +28,24 @@ function requireString(value: unknown, label: string): string {
   return value;
 }
 
+/** Assets whose own ticker ends in a quote suffix and must be kept intact. */
+const STANDALONE_BASE_ASSETS: ReadonlySet<string> = new Set([
+  'BFUSD', 'BUSD', 'CRVUSD', 'DUSD', 'FDUSD', 'FEUSD', 'GUSD', 'HUSD',
+  'LUSD', 'PERP', 'PYUSD', 'RLUSD', 'RWUSD', 'SUSD', 'TUSD', 'USD',
+  'USDC', 'USDT', 'XUSD',
+]);
+
 /**
  * Normalises a base asset such as "btc", "BTC-USDT", or "ETH/PERP" to "BTC" or "ETH".
  */
 export function normaliseBase(value: unknown): string {
   const raw = requireString(value, 'base asset').trim().toUpperCase();
-  const cleaned = raw.replace(/[-/_]?(USDT|USDC|USD|PERP)$/, '');
+  const separated = /^([A-Z0-9]+)[-/_](USDT|USDC|USD|PERP)$/.exec(raw);
+  const cleaned = separated
+    ? separated[1]
+    : STANDALONE_BASE_ASSETS.has(raw)
+      ? raw
+      : raw.replace(/(USDT|USDC|USD|PERP)$/, '');
   if (!ASSET_PATTERN.test(cleaned)) {
     throw new ValidationError(
       `Invalid base asset "${String(value)}". Expected a ticker such as BTC, ETH, or SOL.`,
